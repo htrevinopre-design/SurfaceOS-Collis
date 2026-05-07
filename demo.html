@@ -415,8 +415,8 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-s
   </div>
   <div class="live-dot"></div>
   <div class="line-tabs">
-    <button class="line-tab active" onclick="selLine(1,this)">L1 — Polvo Electrostático</button>
-    <button class="line-tab" onclick="selLine(2,this)">L2 — E-Coat</button>
+    <button class="line-tab active" onclick="selLine(1,this)">L1 — Pintura en Polvo</button>
+    <button class="line-tab" onclick="selLine(2,this)">L2 — Zincado Electrolítico</button>
   </div>
   <div class="role-tabs">
     <button class="role-tab active" onclick="selRole('jefe',this)" title="Vista gerencial">👔 Jefe de Planta</button>
@@ -619,10 +619,12 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-s
 ────────────────────────────────────────── -->
 <div class="page" id="p2">
   <div class="page-header">
-    <h1>Gemelo Digital Químico</h1>
-    <p>Vista operativa · 8 etapas · Zinc fosfato + Polvo Poliéster · Línea 1</p>
+    <h1 id="twin-title">Gemelo Digital Químico</h1>
+    <p id="twin-sub">Vista operativa · 8 etapas · Zinc fosfato + Polvo Poliéster · L1 — Pintura en Polvo</p>
   </div>
 
+  <!-- ── L1 content ── -->
+  <div id="twin-l1">
   <div class="process-flow mb">
 
     <!-- 1. DESENGRASE ALCALINO -->
@@ -948,6 +950,147 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-s
       <div class="sensor-chip"><div class="sc-val" style="color:var(--green)">8%</div><div class="sc-label">HR Horno interior</div><div class="sc-status" style="color:var(--green)">✓ Ok</div></div>
     </div>
   </div>
+  </div><!-- /twin-l1 -->
+
+  <!-- ── L2 — ZINCADO ELECTROLÍTICO ── -->
+  <div id="twin-l2" style="display:none">
+
+  <div class="process-flow mb">
+
+    <!-- 1. DESENGRASE ELECTROLÍTICO -->
+    <div class="station">
+      <div class="s-card ok">
+        <div class="s-name"><span class="s-icon">⚡</span>Desengrase Electrolítico</div>
+        <div class="p-range">pH: 11.0–13.0</div>
+        <div class="param-row"><span class="p-label">pH</span><span class="p-val ok">12.1</span></div>
+        <div class="param-row"><span class="p-label">T° baño</span><span class="p-val ok">58°C</span></div>
+        <div class="param-row"><span class="p-label">Corriente (A/dm²)</span><span class="p-val ok">4.2</span></div>
+        <div class="param-row"><span class="p-label">Nivel</span><span class="p-val ok">81%</span></div>
+        <div class="status-pill"><span class="tag tag-green">✓ En parámetro</span></div>
+      </div>
+    </div>
+
+    <!-- 2. DECAPADO ÁCIDO -->
+    <div class="station">
+      <div class="s-card ok">
+        <div class="s-name"><span class="s-icon">🧪</span>Decapado Ácido (HCl)</div>
+        <div class="p-range">HCl: 8–15%</div>
+        <div class="param-row"><span class="p-label">Conc. HCl</span><span class="p-val ok">11.4%</span></div>
+        <div class="param-row"><span class="p-label">T° baño</span><span class="p-val ok">24°C</span></div>
+        <div class="param-row"><span class="p-label">Fe disuelto</span><span class="p-val ok">42 g/L</span></div>
+        <div class="param-row"><span class="p-label">Inhibidor</span><span class="p-val ok">0.3%</span></div>
+        <div class="status-pill"><span class="tag tag-green">✓ En parámetro</span></div>
+      </div>
+    </div>
+
+    <!-- 3. ACTIVACIÓN -->
+    <div class="station">
+      <div class="s-card ok">
+        <div class="s-name"><span class="s-icon">⚗️</span>Activación</div>
+        <div class="p-range">pH: 3.0–4.5</div>
+        <div class="param-row"><span class="p-label">pH</span><span class="p-val ok">3.8</span></div>
+        <div class="param-row"><span class="p-label">Conductividad</span><span class="p-val ok">820 µS/cm</span></div>
+        <div class="status-pill"><span class="tag tag-green">✓ Ok</span></div>
+      </div>
+    </div>
+
+    <!-- 4. BAÑO DE ZINCADO -->
+    <div class="station">
+      <div class="s-card warn">
+        <div class="s-name"><span class="s-icon">🔋</span>Baño de Zincado Alcalino</div>
+        <div class="p-range">Zn: 8–14 g/L · NaOH: 80–120 g/L</div>
+        <div class="param-row"><span class="p-label">Zn (g/L)</span><span class="p-val warn blink" id="sc-zn">7.6</span></div>
+        <div class="param-row"><span class="p-label">NaOH (g/L)</span><span class="p-val ok">96</span></div>
+        <div class="param-row"><span class="p-label">T° baño</span><span class="p-val ok">26°C</span></div>
+        <div class="param-row"><span class="p-label">Corriente (A/dm²)</span><span class="p-val ok">2.4</span></div>
+        <div class="param-row"><span class="p-label">Aditivos (mL/L)</span><span class="p-val ok">4.1</span></div>
+        <div class="status-pill"><span class="tag tag-yellow">⚠ Zn bajo límite</span></div>
+      </div>
+    </div>
+
+    <!-- 5. ENJUAGUE DI -->
+    <div class="station">
+      <div class="s-card ok">
+        <div class="s-name"><span class="s-icon">💧</span>Enjuague DI</div>
+        <div class="p-range">Cond: &lt;30 µS/cm</div>
+        <div class="param-row"><span class="p-label">Conductividad</span><span class="p-val ok">14 µS/cm</span></div>
+        <div class="param-row"><span class="p-label">pH</span><span class="p-val ok">6.8</span></div>
+        <div class="status-pill"><span class="tag tag-green">✓ Ok</span></div>
+      </div>
+    </div>
+
+    <!-- 6. PASIVADO Cr³⁺ -->
+    <div class="station">
+      <div class="s-card ok">
+        <div class="s-name"><span class="s-icon">🛡️</span>Pasivado Cr³⁺ (Iridiscente)</div>
+        <div class="p-range">pH: 3.5–4.5 · T°: 18–30°C</div>
+        <div class="param-row"><span class="p-label">pH</span><span class="p-val ok">4.0</span></div>
+        <div class="param-row"><span class="p-label">T° baño</span><span class="p-val ok">22°C</span></div>
+        <div class="param-row"><span class="p-label">Conc. Cr³⁺</span><span class="p-val ok">3.8 g/L</span></div>
+        <div class="param-row"><span class="p-label">Tiempo inmersión</span><span class="p-val ok">45 s</span></div>
+        <div class="status-pill"><span class="tag tag-green">✓ En parámetro</span></div>
+      </div>
+    </div>
+
+    <!-- 7. SECADO -->
+    <div class="station">
+      <div class="s-card ok">
+        <div class="s-name"><span class="s-icon">🌬️</span>Secado</div>
+        <div class="p-range">T°: 60–80°C · 5–8 min</div>
+        <div class="param-row"><span class="p-label">T° aire</span><span class="p-val ok">72°C</span></div>
+        <div class="param-row"><span class="p-label">Tiempo</span><span class="p-val ok">6.2 min</span></div>
+        <div class="param-row"><span class="p-label">Velocidad cadena</span><span class="p-val ok">2.8 m/min</span></div>
+        <div class="status-pill"><span class="tag tag-green">✓ Ok</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Titración L2 -->
+  <div class="card mb">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div class="card-title" style="margin:0">Registro de Titulaciones — Zincado · Turno Matutino</div>
+      <span class="tag tag-blue">Último análisis: 09:45 AM · Op. Ramírez</span>
+    </div>
+    <div class="tbl-scroll"><table class="lot-table">
+      <thead><tr>
+        <th>Hora</th><th>Baño</th><th>Zn g/L</th><th>NaOH g/L</th><th>T°</th><th>Corriente A/dm²</th><th>Aditivos mL/L</th><th>Acción</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>06:00</td><td>Desengrase elec.</td><td>—</td><td>—</td><td>56°C</td><td>4.1 A/dm²</td><td>—</td><td><span class="tag tag-green">Sin novedad</span></td></tr>
+        <tr><td>06:15</td><td>Baño Zincado</td><td>9.2 g/L</td><td>98 g/L</td><td>25°C</td><td>2.3 A/dm²</td><td>4.2</td><td><span class="tag tag-green">Sin novedad</span></td></tr>
+        <tr><td>09:45</td><td>Baño Zincado</td><td>7.6 g/L</td><td>96 g/L</td><td>26°C</td><td>2.4 A/dm²</td><td>4.1</td><td><span class="tag tag-yellow">Reponer Zn</span></td></tr>
+        <tr><td>06:15</td><td>Decapado HCl</td><td>—</td><td>—</td><td>24°C</td><td>—</td><td>—</td><td><span class="tag tag-green">Sin novedad</span></td></tr>
+        <tr><td>09:45</td><td>Pasivado Cr³⁺</td><td>—</td><td>—</td><td>22°C</td><td>—</td><td>Cr: 3.8 g/L</td><td><span class="tag tag-green">Sin novedad</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- Sensores L2 -->
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div class="card-title" style="margin:0">Estado de Sensores — L2 Zincado · 14 Puntos · GT100</div>
+      <span class="tag tag-yellow">⚠ 1 aviso activo</span>
+    </div>
+    <div class="sensor-grid">
+      <div class="sensor-chip"><div class="sc-val" style="color:var(--green)">12.1</div><div class="sc-label">pH Desengrase elec.</div><div class="sc-status" style="color:var(--green)">✓ Ok</div></div>
+      <div class="sensor-chip"><div class="sc-val" style="color:var(--green)">58°C</div><div class="sc-label">T° Desengrase</div><div class="sc-status" style="color:var(--green)">✓ Ok</div></div>
+      <div class="sensor-chip"><div class="sc-val" style="color:var(--green)">4.2</div><div class="sc-label">Corriente Deseng. A/dm²</div><div class="sc-status" style="color:var(--green)">✓ Ok</div></div>
+      <div class="sensor-chip"><div class="sc-val" style="color:var(--green)">11.4%</div><div class="sc-label">Conc. HCl Decapado</div><div class="sc-status" style="color:var(--green)">✓ Ok</div></div>
+      <div class="sensor-chip"><div class="sc-val blink" style="color:var(--yellow)">7.6</div><div class="sc-label">Zn g/L Baño</div><div class="sc-status" style="color:var(--yellow)">⚠ Bajo límite</div></div>
+      <div class="sensor-chip"><div class="sc-val" style="color:var(--green)">96</div><div class="sc-label">NaOH g/L Baño</div><div class="sc-status" style="color:var(--green)">✓ Ok</div></div>
+      <div class="sensor-chip"><div class="sc-val" style="color:var(--green)">26°C</div><div class="sc-label">T° Baño Zincado</div><div class="sc-status" style="color:var(--green)">✓ Ok</div></div>
+      <div class="sensor-chip"><div class="sc-val" style="color:var(--green)">2.4</div><div class="sc-label">Corriente Baño A/dm²</div><div class="sc-status" style="color:var(--green)">✓ Ok</div></div>
+      <div class="sensor-chip"><div class="sc-val" style="color:var(--green)">4.1</div><div class="sc-label">Aditivos mL/L</div><div class="sc-status" style="color:var(--green)">✓ Ok</div></div>
+      <div class="sensor-chip"><div class="sc-val" style="color:var(--green)">14</div><div class="sc-label">Cond. Enj. DI µS/cm</div><div class="sc-status" style="color:var(--green)">✓ Ok</div></div>
+      <div class="sensor-chip"><div class="sc-val" style="color:var(--green)">4.0</div><div class="sc-label">pH Pasivado</div><div class="sc-status" style="color:var(--green)">✓ Ok</div></div>
+      <div class="sensor-chip"><div class="sc-val" style="color:var(--green)">22°C</div><div class="sc-label">T° Pasivado</div><div class="sc-status" style="color:var(--green)">✓ Ok</div></div>
+      <div class="sensor-chip"><div class="sc-val" style="color:var(--green)">72°C</div><div class="sc-label">T° Secado</div><div class="sc-status" style="color:var(--green)">✓ Ok</div></div>
+      <div class="sensor-chip"><div class="sc-val" style="color:var(--green)">2.8</div><div class="sc-label">Vel. Cadena m/min</div><div class="sc-status" style="color:var(--green)">✓ Ok</div></div>
+    </div>
+  </div>
+  </div><!-- /twin-l2 -->
+
 </div>
 
 <!-- ──────────────────────────────────────────
@@ -1350,6 +1493,18 @@ function showPage(id, el) {
 function selLine(n, el) {
   document.querySelectorAll('.line-tab').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
+  const l1 = document.getElementById('twin-l1');
+  const l2 = document.getElementById('twin-l2');
+  const sub = document.getElementById('twin-sub');
+  if (n === 1) {
+    if (l1) l1.style.display = '';
+    if (l2) l2.style.display = 'none';
+    if (sub) sub.textContent = 'Vista operativa · 8 etapas · Zinc fosfato + Polvo Poliéster · L1 — Pintura en Polvo';
+  } else {
+    if (l1) l1.style.display = 'none';
+    if (l2) l2.style.display = '';
+    if (sub) sub.textContent = 'Vista operativa · 7 etapas · Zincado Alcalino sin Cianuro · L2 — Zincado Electrolítico';
+  }
 }
 function selRole(role, el) {
   document.querySelectorAll('.role-tab').forEach(b => b.classList.remove('active'));
